@@ -2,6 +2,40 @@
 
 All changes in this CoA fork of Zygor Guides Viewer Remaster. Releases before 1.3.0 are listed on the Releases page.
 
+## 1.3.1 (2026-12-04)
+
+Fully restart the game after updating (not `/reload`).
+
+### Talent Advisor
+
+- **Venomancer Vizier loads completely again.** 1.3.0 gave the build's spare point to Lifemender, but Lifemender and Melioration share one choice slot (the node with arrows), and the game takes only one of them. Load placed 22 points above the last row instead of 23, so the last row stayed locked. The spare point now goes to Blight Antidote, as in Helix's tested Vizier build. (reported by Helix)
+- The tool that builds the talent data now checks choice slots and won't write the builds if one takes two talents from the same slot. Vizier was the only build affected.
+
+### Gear Advisor
+
+- **New option: Keep Heirlooms Equipped** (Gear Advisor → Prompting, on by default). The Gear Advisor already kept equipped heirlooms (it doesn't suggest a regular item over them), but there was no switch for it. Turn it off to score heirlooms like any other item. (requested by candy88aa)
+
+### Auto-repair
+
+- **Asks first on low-level characters,** who are often short on gold. Below level 30, auto-repair shows the cost and your gold and asks: **Repair**, or **Not now** (no more asking until the next login or `/reload`). From level 30 on it repairs as before. Gear Advisor → Vendor & Convenience: "Ask Before Auto-repair at Low Level" (on by default) and an "Ask Below Level" slider (2 to 60). (suggested by candy88aa)
+
+### Profiler
+
+- **New: Zygor Profiler,** modelled on Questie's profiler. Open it with `/zperf` or Zygor Options → About → **Open Profiler**. While the window is open it times Zygor's own functions and its windows' update and event scripts, and lists the slowest:
+  - **Self** (time in the function itself), **Total** (including what it calls), **Calls** and **Peak** (the slowest single call). Click a column to sort; hover a line for details.
+  - The footer shows FPS, Zygor's time per frame, the game's slowest frame and how much of it was Zygor. If FPS drops while Zygor's numbers stay small, the lag comes from somewhere else.
+  - **Pause** holds the numbers still for a screenshot; **Copy** gives the top lines as text for Discord; **Reset** starts over.
+  - Nothing is timed until the window opens, and closing it (Close or Esc) puts everything back. Shared libraries, Blizzard's frames and the action buttons are never touched.
+
+### Other
+
+- Zygor's options, About page, show "CoA Version: 1.3.1".
+
+### Known issues
+
+- Dragging the Zygor window can lag on some setups. Not reproduced yet. If it happens to you, open the profiler (`/zperf`), drag the window for a few seconds, and send a screenshot or the Copy text.
+- The auto-repair choices "Guild bank first, then own" and "Own gold first, then guild" pay with your own gold; guild money isn't used (as in the remaster).
+
 ## 1.3.0 (2026-12-04)
 
 Built on Helix's fixes from the CoA launcher's copy of 1.2.3. Fully restart the game after updating (not `/reload`).
