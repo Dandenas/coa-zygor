@@ -30,6 +30,7 @@ Fully restart the game after updating (not `/reload`).
 ### Other
 
 - Zygor's options, About page, show "CoA Version: 1.3.1".
+- The addon's version (`ZygorGuidesViewerRM.toc`) is now `coa1.3.1` instead of upstream's `3.0.253`, and it changes with every release, so the CoA launcher sees each release as an update. (suggested by Helix)
 
 ### Known issues
 
